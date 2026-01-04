@@ -1,0 +1,21 @@
+/* ============================================
+   MainLayout 主布局样式
+   REQ-UI-004: One-Screen Dashboard
+   ============================================ */
+
+.main-layout {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content {
+    flex: 1;
+    margin-top: var(--navbar-height);
+    overflow: hidden;
+    /* 禁止主内容区滚动，子组件自行管理 */
+
+    /* 铺满剩余空间 */
+    display: flex;
+    flex-direction: column;
+}

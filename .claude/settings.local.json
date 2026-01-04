@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node:*)",
+      "Bash(netstat -ano)",
+      "Bash(findstr :3001)",
+      "Bash(cat:*)",
+      "Bash(npm run build:*)",
+      "Bash(curl:*)",
+      "Bash(timeout /t 3 /nobreak)",
+      "Bash(powershell.exe -Command \"(Invoke-RestMethod -Uri ''http://localhost:3001/api/presets'').data | ForEach-Object { $n=$_name; $p=$_presets.Count; $r=$_regexScripts.Count; $w=$_worldbooks.Count; Write-Host $n; Write-Host \"\"  presets: $p, regex: $r, worldbooks: $w\"\" }\")"
+    ]
+  }
+}

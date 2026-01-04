@@ -1,0 +1,150 @@
+/* ============================================
+   MY STORY - Design System
+   基于 UI需求文档 REQ-UI-006 ~ REQ-UI-009
+   ============================================ */
+
+:root {
+  /* ==========================================
+     背景色 (Background Palette)
+     ========================================== */
+  --bg-canvas: #f0ece6;    /* 画布背景，粗纸色 */
+  --bg-paper: #fdfbf7;     /* 纸张背景，米白色 */
+  --bg-element: #e8e4de;   /* 元素背景，稍深 */
+
+  /* ==========================================
+     文字色 (Ink Palette)
+     ========================================== */
+  --ink-primary: #2d2a26;   /* 主文字，炭黑 */
+  --ink-secondary: #5e5a54; /* 次要文字，褐灰 */
+  --ink-tertiary: #928d85;  /* 辅助文字，暖灰 */
+
+  /* ==========================================
+     强调色 (Accent Palette)
+     ========================================== */
+  --accent-color: #a65d57;  /* 主强调色，陶土红 */
+  --accent-sub: #d0c0a8;    /* 辅助强调色，浅褐 */
+
+  /* ==========================================
+     边框与分隔线
+     ========================================== */
+  --border-line: #d6d0c6;
+
+  /* ==========================================
+     字体 (Typography)
+     后续可替换为 Google Fonts
+     ========================================== */
+  --font-serif: 'Georgia', 'Times New Roman', serif;
+  --font-sans: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+
+  /* ==========================================
+     阴影 (Shadows)
+     ========================================== */
+  --shadow-paper: 1px 2px 6px rgba(45, 42, 38, 0.06);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-bubble: 0 6px 24px rgba(0, 0, 0, 0.12);
+
+  /* ==========================================
+     布局尺寸 (Layout Dimensions)
+     基于 REQ-THEATER-006
+     ========================================== */
+  --column-left-width: 660px;
+  --column-right-width: 660px;
+  --central-stage-width: 320px;
+  --bubble-width: 300px;
+  --bubble-offset: 676px;
+
+  /* ==========================================
+     动画 (Animation)
+     基于 REQ-THEATER-008
+     ========================================== */
+  --transition-fast: 200ms ease-out;
+  --transition-normal: 350ms ease-out;
+  --transition-slow: 500ms ease-out;
+
+  /* ==========================================
+     导航栏高度
+     ========================================== */
+  --navbar-height: 56px;
+}
+
+/* ============================================
+   全局重置与约束
+   基于 REQ-UI-004: One-Screen Dashboard
+   ============================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden; /* 禁止全局滚动 */
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  line-height: 1.5;
+}
+
+#root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================
+   字体工具类
+   ============================================ */
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+/* 标题使用衬线字体 */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+}
+
+/* ============================================
+   卡片基础样式
+   ============================================ */
+.paper-card {
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-line);
+  box-shadow: var(--shadow-paper);
+  border-radius: 4px;
+}
+
+.elevated-card {
+  background-color: var(--bg-paper);
+  box-shadow: var(--shadow-card);
+  border-radius: 6px;
+}
+
+/* ============================================
+   过渡动画类
+   ============================================ */
+.fade-in {
+  animation: fadeIn var(--transition-normal) forwards;
+}
+
+.fade-out {
+  animation: fadeOut var(--transition-normal) forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(8px); }
+}

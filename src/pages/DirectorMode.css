@@ -1,0 +1,314 @@
+/**
+ * 导演模式补充样式
+ * 继承 styles/DirectorMode.css 的 Paper 风格
+ */
+
+/* 导航分隔线 */
+.nav-divider {
+    height: 1px;
+    background: var(--border-line);
+    margin: 8px 0;
+}
+
+/* 导航统计 */
+.nav-stats {
+    padding: 8px;
+    font-size: 11px;
+    color: var(--ink-tertiary);
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 2px 0;
+}
+
+.stat-row.highlight {
+    color: var(--preset-deer);
+    font-weight: 600;
+    padding-top: 4px;
+    margin-top: 4px;
+    border-top: 1px solid var(--border-line);
+}
+
+/* 面板标题栏操作区 */
+.panel-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.panel-action-btn {
+    font-size: 11px;
+    color: var(--ink-secondary);
+    background: var(--bg-element);
+    border: 1px solid var(--border-line);
+    padding: 4px 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+}
+
+.panel-action-btn:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+}
+
+/* 面板标题栏统计信息 */
+.panel-stats {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.stat-badge {
+    font-size: 11px;
+    color: var(--ink-tertiary);
+    background: var(--bg-element);
+    padding: 4px 10px;
+    border-radius: 12px;
+    white-space: nowrap;
+}
+
+.stat-badge.highlight {
+    color: var(--preset-deer);
+    background: rgba(107, 155, 122, 0.15);
+    font-weight: 600;
+}
+
+/* 模块内容区 */
+.modules-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    padding: 16px;
+}
+
+/* 模块网格 */
+.modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 8px;
+}
+
+.module-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: var(--bg-element);
+    border: 1px solid var(--border-line);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.module-item:hover {
+    border-color: var(--accent-color);
+}
+
+.module-item.on {
+    border-color: var(--preset-deer);
+    background: rgba(107, 155, 122, 0.1);
+}
+
+.module-name {
+    font-size: 12px;
+    color: var(--ink-primary);
+}
+
+.module-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.module-source {
+    font-size: 10px;
+    color: var(--ink-tertiary);
+}
+
+/* Toggle Switch */
+.toggle-switch {
+    width: 36px;
+    height: 20px;
+    background: var(--border-line);
+    border-radius: 10px;
+    position: relative;
+    transition: background 0.2s;
+    flex-shrink: 0;
+}
+
+.toggle-switch::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: white;
+    border-radius: 50%;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.2s;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.toggle-switch.active {
+    background: var(--preset-deer);
+}
+
+.toggle-switch.active::after {
+    transform: translateX(16px);
+}
+
+/* 底部破限区 */
+.jailbreak-section {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-line);
+    border-radius: 6px;
+    padding: 12px;
+}
+
+.section-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-primary);
+    margin-bottom: 10px;
+}
+
+.jailbreak-options {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.jailbreak-option {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background: var(--bg-element);
+    border: 1px solid var(--border-line);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--ink-secondary);
+    transition: all 0.15s;
+}
+
+.jailbreak-option:hover {
+    border-color: var(--accent-color);
+}
+
+.jailbreak-option.selected {
+    border-color: var(--accent-color);
+    background: rgba(166, 93, 87, 0.1);
+    color: var(--accent-color);
+}
+
+.jailbreak-option input[type="radio"] {
+    accent-color: var(--accent-color);
+}
+
+/* AI配置卡片 */
+.ai-cards {
+    flex: 1;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+}
+
+.ai-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-line);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.ai-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: var(--bg-element);
+    border-bottom: 1px solid var(--border-line);
+}
+
+.ai-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-primary);
+}
+
+.ai-label {
+    font-size: 11px;
+    color: var(--ink-tertiary);
+    background: var(--bg-paper);
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+.ai-card-body {
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ai-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ai-field label {
+    font-size: 10px;
+    color: var(--ink-tertiary);
+    text-transform: uppercase;
+}
+
+.ai-field select {
+    width: 100%;
+    padding: 6px 8px;
+    background: var(--bg-paper);
+    border: 1px solid var(--border-line);
+    border-radius: 4px;
+    font-size: 12px;
+    color: var(--ink-primary);
+}
+
+.ai-field select:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+/* ============================================
+   缝合模块区样式
+   ============================================ */
+
+.stitch-section {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-line);
+    border-radius: 6px;
+    padding: 12px;
+    border-left: 3px solid #9b7dbd;
+    /* 紫色强调 */
+}
+
+.stitch-section .modules-grid {
+    margin-bottom: 8px;
+}
+
+.stitch-source-hint {
+    font-size: 11px;
+    color: var(--ink-tertiary);
+    text-align: right;
+    margin-top: 8px;
+    font-style: italic;
+}

@@ -1,0 +1,67 @@
+:root {
+  /* Colors */
+  --bg-canvas: #f0ece6;
+  --bg-paper: #fdfbf7;
+  --bg-element: #e8e4de;
+  --bg-surface: #f5f2ed;
+
+  --ink-primary: #2d2a26;
+  --ink-secondary: #5e5a54;
+  --ink-tertiary: #928d85;
+
+  --accent-color: #a65d57;
+  --accent-sub: #d0c0a8;
+
+  --border-line: #d6d0c6;
+
+  /* 模块分类颜色（可扩展） */
+  --cat-jailbreak: #c45b5b;
+  --cat-jailbreak-bg: #fceaea;
+  --cat-style: #8b5dc4;
+  --cat-style-bg: #f3e8fc;
+  --cat-behavior: #5ba85b;
+  --cat-behavior-bg: #e8f8eb;
+  --cat-nsfw: #2d2a26;
+  --cat-nsfw-bg: #e8e4de;
+  --cat-reasoning: #c48b3b;
+  --cat-reasoning-bg: #fcf3e8;
+
+  /* 预设颜色 */
+  --preset-deer: #6b9b7a;
+  --preset-stitch: #7a8bb5;
+  --preset-jailbreak: #b56b6b;
+  --preset-chat: #8b7ab5;
+
+  /* Shadows */
+  --shadow-paper: 1px 2px 6px rgba(45, 42, 38, 0.06);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-bubble: 0 6px 24px rgba(0, 0, 0, 0.12);
+
+  /* Fonts */
+  --font-serif: 'Playfair Display', 'Noto Serif SC', serif;
+  --font-sans: 'Noto Sans SC', sans-serif;
+
+  /* Z-Index */
+  --z-nav: 999;
+  --z-modal: 1000;
+
+  /* ============================================
+     导演模式组件变量映射（兼容 --director- 前缀）
+     ============================================ */
+  --director-bg-canvas: var(--bg-canvas);
+  --director-bg-paper: var(--bg-paper);
+  --director-bg-element: var(--bg-element);
+  --director-bg-surface: var(--bg-surface);
+
+  --director-ink-primary: var(--ink-primary);
+  --director-ink-secondary: var(--ink-secondary);
+  --director-ink-tertiary: var(--ink-tertiary);
+
+  --director-accent: var(--accent-color);
+  --director-accent-sub: var(--accent-sub);
+
+  --director-border: var(--border-line);
+
+  --director-shadow-paper: var(--shadow-paper);
+  --director-shadow-card: var(--shadow-card);
+}

@@ -1,0 +1,255 @@
+/* ============================================
+   Navbar 导航栏样式
+   REQ-UI-001: 固定定位, 层级最高
+   ============================================ */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--navbar-height);
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+
+    background-color: var(--bg-paper);
+    border-bottom: 1px solid var(--border-line);
+    box-shadow: var(--shadow-paper);
+}
+
+/* 品牌标识 */
+.navbar-brand {
+    flex: 0 0 auto;
+}
+
+.brand-title {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    letter-spacing: 0.02em;
+}
+
+/* 模式切换器容器 */
+.navbar-modes {
+    display: flex;
+    gap: 8px;
+}
+
+/* 模式按钮 */
+.mode-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 6px;
+
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    text-decoration: none;
+
+    background-color: transparent;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.mode-btn:hover {
+    background-color: var(--bg-element);
+    color: var(--ink-primary);
+}
+
+.mode-btn.active {
+    background-color: var(--accent-color);
+    color: white;
+    border-color: var(--accent-color);
+}
+
+.mode-icon {
+    font-size: 1rem;
+}
+
+.mode-label {
+    white-space: nowrap;
+}
+
+/* 右侧设置区域 */
+.navbar-actions {
+    flex: 0 0 auto;
+    min-width: 120px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.settings-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    background-color: transparent;
+    border: 1px solid var(--border-line);
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.settings-btn:hover {
+    background-color: var(--bg-element);
+    color: var(--ink-primary);
+    border-color: var(--accent-color);
+}
+
+.settings-icon {
+    font-size: 1rem;
+}
+
+/* ============================================
+   设置弹窗
+   ============================================ */
+
+.settings-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(45, 42, 38, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.settings-modal {
+    background-color: var(--bg-paper);
+    border-radius: 12px;
+    width: 420px;
+    max-width: 90vw;
+    box-shadow: var(--shadow-bubble);
+    overflow: hidden;
+}
+
+.settings-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-line);
+}
+
+.settings-title {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    margin: 0;
+}
+
+.settings-close {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background-color: transparent;
+    color: var(--ink-tertiary);
+    font-size: 1.25rem;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.15s;
+}
+
+.settings-close:hover {
+    background-color: var(--bg-element);
+    color: var(--ink-primary);
+}
+
+.settings-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink-primary);
+}
+
+.form-input,
+.form-select {
+    padding: 10px 12px;
+    font-size: 0.875rem;
+    border: 1px solid var(--border-line);
+    border-radius: 6px;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    outline: none;
+    transition: border-color 0.15s;
+}
+
+.form-input:focus,
+.form-select:focus {
+    border-color: var(--accent-color);
+}
+
+.form-input::placeholder {
+    color: var(--ink-tertiary);
+}
+
+.settings-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 16px 20px;
+    border-top: 1px solid var(--border-line);
+    background-color: var(--bg-element);
+}
+
+.btn {
+    padding: 10px 20px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #8f504b;
+}
+
+.btn-secondary {
+    background-color: var(--bg-paper);
+    color: var(--ink-secondary);
+    border: 1px solid var(--border-line);
+}
+
+.btn-secondary:hover {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+}

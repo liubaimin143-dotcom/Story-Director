@@ -1,0 +1,112 @@
+/**
+ * 示例组件样式
+ */
+
+.card-example-container {
+  padding: 40px;
+  max-width: 1920px;
+  margin: 0 auto;
+  background: var(--bg-canvas);
+  min-height: 100vh;
+}
+
+.card-example-header {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.card-example-header h2 {
+  font-family: 'Playfair Display', 'Noto Serif SC', serif;
+  color: var(--ink-primary);
+  margin-bottom: 16px;
+}
+
+.layout-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  background: var(--bg-paper);
+  border-radius: 8px;
+  border: 1px solid var(--border-line);
+}
+
+.layout-switcher label {
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.layout-switcher select {
+  padding: 8px 12px;
+  border: 1px solid var(--border-line);
+  border-radius: 4px;
+  background: var(--bg-element);
+  color: var(--ink-primary);
+  font-family: 'Noto Sans SC', sans-serif;
+  cursor: pointer;
+}
+
+.layout-switcher select:focus {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.layout-info {
+  color: var(--ink-tertiary);
+  font-size: 14px;
+  font-style: italic;
+}
+
+.card-example-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+
+.card-example-section h3 {
+  font-family: 'Noto Serif SC', serif;
+  color: var(--accent-color);
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.card-example-info {
+  margin-top: 40px;
+  padding: 24px;
+  background: var(--bg-paper);
+  border-radius: 8px;
+  border: 1px solid var(--border-line);
+}
+
+.card-example-info h3 {
+  font-family: 'Noto Serif SC', serif;
+  color: var(--accent-color);
+  margin-bottom: 12px;
+  margin-top: 24px;
+}
+
+.card-example-info h3:first-child {
+  margin-top: 0;
+}
+
+.card-example-info pre {
+  background: var(--bg-element);
+  padding: 16px;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-primary);
+  border: 1px solid var(--border-line);
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+/* 响应式 */
+@media (max-width: 1400px) {
+  .card-example-grid {
+    grid-template-columns: 1fr;
+  }
+}

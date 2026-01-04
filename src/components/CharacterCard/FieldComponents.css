@@ -1,0 +1,221 @@
+/**
+ * 字段组件样式
+ */
+
+/* 头像 */
+.fc-avatar {
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--border-line);
+  background: var(--bg-paper);
+}
+
+.fc-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fc-avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: var(--ink-tertiary);
+  background: var(--bg-element);
+}
+
+/* 姓名 */
+.fc-name {
+  font-family: 'Playfair Display', 'Noto Serif SC', serif;
+  color: var(--ink-primary);
+  text-align: center;
+  margin: 6px 0;
+}
+
+/* 文本 */
+.fc-text {
+  font-family: 'Noto Sans SC', sans-serif;
+  color: var(--ink-secondary);
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 4px 0;
+}
+
+.fc-text-prefix {
+  color: var(--ink-tertiary);
+  margin-right: 4px;
+}
+
+.fc-text-suffix {
+  color: var(--ink-tertiary);
+  margin-left: 4px;
+}
+
+/* 徽章 */
+.fc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: var(--bg-element);
+  border: 1px solid var(--border-line);
+  font-size: 12px;
+  color: var(--ink-secondary);
+  margin: 4px 0;
+}
+
+.fc-badge-icon {
+  font-size: 14px;
+}
+
+/* 统计数据列表 */
+.fc-stats {
+  margin: 8px 0;
+}
+
+.fc-stats-label {
+  font-size: 11px;
+  color: var(--ink-tertiary);
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.fc-stats-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.fc-stats-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+  line-height: 1.3;
+}
+
+.fc-stats-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.fc-stats-value {
+  flex: 1;
+}
+
+/* 进度条 */
+.fc-progress {
+  margin: 8px 0;
+}
+
+.fc-progress.compact {
+  margin: 4px 0;
+}
+
+.fc-progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.fc-progress-label {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  font-weight: 500;
+}
+
+.fc-progress-value {
+  font-size: 11px;
+  color: var(--ink-tertiary);
+  font-family: monospace;
+}
+
+.fc-progress-bar {
+  height: 6px;
+  background: var(--bg-element);
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid var(--border-line);
+}
+
+.fc-progress.compact .fc-progress-bar {
+  height: 4px;
+}
+
+.fc-progress-fill {
+  height: 100%;
+  transition: width 0.3s ease;
+  border-radius: 2px;
+}
+
+/* 特殊标记框 */
+.fc-special {
+  padding: 8px;
+  border: 2px solid var(--accent-color);
+  border-radius: 6px;
+  text-align: center;
+  background: var(--bg-paper);
+  margin: 8px 0;
+}
+
+.fc-special-label {
+  font-size: 10px;
+  color: var(--ink-tertiary);
+  margin-bottom: 4px;
+}
+
+.fc-special-content {
+  font-size: 13px;
+  color: var(--accent-color);
+  font-weight: 600;
+  font-family: 'Noto Serif SC', serif;
+}
+
+/* 叙事文本 */
+.fc-narrative {
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  background: var(--bg-element);
+  border-radius: 6px;
+  margin: 8px 0;
+  font-family: 'Noto Serif SC', serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-primary);
+  font-style: italic;
+}
+
+.fc-narrative-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.fc-narrative-text {
+  flex: 1;
+}
+
+/* 注意力指向 */
+.fc-attention {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 6px 0;
+  font-size: 12px;
+}
+
+.fc-attention-prefix {
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+.fc-attention-target {
+  color: var(--ink-primary);
+  font-family: 'Noto Serif SC', serif;
+}

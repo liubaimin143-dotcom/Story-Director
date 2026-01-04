@@ -1,0 +1,63 @@
+/**
+ * 动态卡片样式
+ */
+
+.dynamic-card {
+  display: grid;
+  padding: 16px;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-line);
+  border-radius: 8px;
+  box-shadow: var(--shadow-card);
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* 左侧卡片 */
+.dynamic-card-left {
+  /* 可以添加左侧特有样式 */
+}
+
+/* 右侧卡片 */
+.dynamic-card-right {
+  /* 可以添加右侧特有样式 */
+}
+
+/* 列容器 */
+.dynamic-card-column {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0; /* 防止 flex 溢出 */
+}
+
+/* 响应式适配 */
+@media (max-width: 1680px) {
+  .dynamic-card {
+    padding: 12px;
+  }
+
+  .dynamic-card[data-columns="6"] {
+    /* 六列布局在较小屏幕可能需要调整 */
+    font-size: 0.95em;
+  }
+}
+
+@media (max-width: 1366px) {
+  .dynamic-card {
+    padding: 10px;
+  }
+
+  .dynamic-card[data-columns="6"] {
+    font-size: 0.9em;
+  }
+}
+
+/* 打印样式 */
+@media print {
+  .dynamic-card {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+}

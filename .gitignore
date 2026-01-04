@@ -1,0 +1,38 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Backup directory (use git instead)
+backups/
+
+# Temporary/generated files
+tmp_*.json
+extracted_modules.json
+lulu_preset_dump.txt
+lulu_preset_detail.json
+lulu_full_content.txt
+extract_result.txt
+final_preset_content.txt
+nul

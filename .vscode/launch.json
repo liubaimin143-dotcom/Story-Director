@@ -1,0 +1,32 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Dev Server (Vite)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Backend Server",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run server",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Full Stack (前后端同时启动)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev:all",
+      "cwd": "${workspaceFolder}"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Frontend + Backend (分开调试)",
+      "configurations": ["Dev Server (Vite)", "Backend Server"]
+    }
+  ]
+}
