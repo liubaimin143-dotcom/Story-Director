@@ -507,6 +507,42 @@ app.get('/api/health', (req, res) => {
     res.json({ status: 'ok', presetRoot: PRESET_ROOT });
 });
 
+// API: 获取项目核心设计文档 (用于注入 AI Context)
+app.get('/api/project-docs', async (req, res) => {
+    // 硬编码项目根目录 (与 PRESET_ROOT 同级)
+    const PROJECT_ROOT = 'E:\\APP\\Novel';
+
+    // 需要自动挂载的核心文档列表
+    const DOCS_TO_LOAD = [
+        { name: '全局设计方案', path: '项目设计集\\全局设计方案.md' },
+        { name: '内容范围确定', path: '角色卡\\野性与服从\\野性与服从内容范围确定.md' },
+        { name: '角色设计', path: '角色卡\\野性与服从\\角色设计（性奴化）.md' }
+    ];
+
+    try {
+        const docContents = await Promise.all(DOCS_TO_LOAD.map(async (doc) => {
+            const filePath = path.join(PROJECT_ROOT, doc.path);
+            try {
+                const content = await fs.readFile(filePath, 'utf-8');
+                return `\n\n=== 文档: ${doc.name} ===\n${content}\n=== 文档结束 ===\n`;
+            } catch (err) {
+                console.warn(`Failed to load doc: ${doc.path}`, err.message);
+                return `\n[System Warning: Failed to load document ${doc.name}]\n`;
+            }
+        }));
+
+        const fullContext = docContents.join('\n');
+
+        res.json({
+            success: true,
+            data: fullContext,
+            scannedAt: new Date().toISOString()
+        });
+    } catch (e) {
+        res.status(500).json({ success: false, error: e.message });
+    }
+});
+
 app.listen(PORT, () => {
     console.log(`🎬 预设服务器运行在 http://localhost:${PORT}`);
     console.log(`📂 预设根目录: ${PRESET_ROOT}`);

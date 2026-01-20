@@ -26,8 +26,10 @@ const STORAGE_KEY = 'director-mode-config';
 
 // 可选的模型列表
 const MODELS = [
-    { id: 'claude-opus-4.5-thinking', name: 'Claude Opus 4.5 Thinking' },
+    { id: 'claude-opus-4-5-thinking', name: 'Claude Opus 4.5 Thinking' },
+    { id: 'claude-sonnet-4-5-thinking', name: 'Claude Sonnet 4.5 Thinking' },
     { id: 'gemini-3-pro-high', name: 'Gemini 3 Pro High' },
+    { id: 'claude-opus-4-5-20251101', name: 'Claude Opus 4.5 20251101' },
 ];
 
 // 预设选项 - 对应左边配置的三种模式
@@ -38,21 +40,19 @@ const PRESET_OPTIONS = [
 ];
 
 // 模块配置说明 (与 PRESET 对象的 key 对应)
+// 注意：已移除以下用不上的模块：writingStyle, cot, wordCount, roleRestriction, preventAccidents
 const MODULE_CONFIG = [
     { id: 'systemPrompt', name: '系统提示词', desc: '核心人格设定' },
-    { id: 'writingStyle', name: '写作风格', desc: '写作指导' },
-    { id: 'cot', name: '思维链', desc: 'CoT推理' },
-    { id: 'wordCount', name: '字数控制', desc: '1300-1800字' },
     { id: 'thirdPerson', name: '第三人称', desc: '视角控制' },
     { id: 'forbiddenWords', name: '禁词表', desc: '避免陈词滥调' },
     { id: 'femaleVocab', name: '女性词汇', desc: '女性身体描写' },
     { id: 'maleVocab', name: '男性词汇', desc: '男性身体描写' },
-    { id: 'roleRestriction', name: '角色限制', desc: '禁止扮演用户' },
-    { id: 'preventAccidents', name: '意外防护', desc: '防止突发打断' },
     { id: 'awakenKnowledge', name: '知识库', desc: '激活知识库' },
     { id: 'jailbreak35', name: '3.5越狱', desc: '基础越狱' },
     { id: 'identityReplacement', name: '身份替换(神秘模块)', desc: '深度破甲' },
     { id: 'antigravitySuffix', name: '反重力后缀', desc: '创意风格+避错' },
+    { id: 'baiminFusion', name: '百民融合预设', desc: '融合思维链 + 3000-6000字' },
+    { id: 'mingyueStyle', name: '百民文风', desc: '沉浸感官型H文 (3000+字)' },
 ];
 
 // 底部破限选项
@@ -141,9 +141,28 @@ export default function DirectorMode() {
     const [jailbreakMode, setJailbreakMode] = useState(savedConfig?.jailbreakMode || 'think');
 
     // AI 配置
-    const [ai1Config, setAi1Config] = useState(savedConfig?.ai1Config || { model: 'claude-opus-4.5-thinking', preset: 'novel' });
-    const [ai2Config, setAi2Config] = useState(savedConfig?.ai2Config || { model: 'claude-opus-4.5-thinking', preset: 'novel' });
+    const [ai1Config, setAi1Config] = useState(savedConfig?.ai1Config || { model: 'claude-opus-4-5-thinking', preset: 'novel' });
+    const [ai2Config, setAi2Config] = useState(savedConfig?.ai2Config || { model: 'claude-opus-4-5-thinking', preset: 'novel' });
     const [ai3Config, setAi3Config] = useState(savedConfig?.ai3Config || { model: 'gemini-3-pro-high', preset: 'novel' });
+
+    // Baimin Preset Settings
+    const [baiminWordCount, setBaiminWordCount] = useState(savedConfig?.baiminWordCount || '6000');
+    const [showBaiminSettings, setShowBaiminSettings] = useState(false);
+
+    // Apply Baimin word count (update reference dynamically)
+    useEffect(() => {
+        const variantKey = `baiminFusion${baiminWordCount}`;
+        if (PRESET[variantKey]) {
+            PRESET.baiminFusion = PRESET[variantKey];
+            console.log(`Baimin Fusion Preset switched to ${baiminWordCount} words`);
+        }
+    }, [baiminWordCount]);
+
+    const handleModuleDoubleClick = (moduleId) => {
+        if (moduleId === 'baiminFusion') {
+            setShowBaiminSettings(true);
+        }
+    };
 
     // 根据当前模式获取对应的预设状态
     const currentPresetState = mode === 'novel' ? novelPresetState : mode === 'chat' ? chatPresetState : stitchPresetState;
@@ -244,13 +263,14 @@ export default function DirectorMode() {
                 ai1Config,
                 ai2Config,
                 ai3Config,
+                baiminWordCount, // Save baimin word count
                 savedAt: new Date().toISOString(),
             };
             localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
         } catch (e) {
             console.warn('保存配置失败:', e);
         }
-    }, [mode, novelPresetState, chatPresetState, stitchPresetState, stitchModuleState, weaverModuleState, otherModuleState, jailbreakMode, ai1Config, ai2Config, ai3Config]);
+    }, [mode, novelPresetState, chatPresetState, stitchPresetState, stitchModuleState, weaverModuleState, otherModuleState, jailbreakMode, ai1Config, ai2Config, ai3Config, baiminWordCount]);
 
     // 自动保存
     useEffect(() => {
@@ -412,6 +432,7 @@ export default function DirectorMode() {
                                 key={mod.id}
                                 className={`module-item ${currentPresetState[mod.id] ? 'on' : 'off'}`}
                                 title={mod.desc}
+                                onDoubleClick={() => handleModuleDoubleClick(mod.id)}
                             >
                                 <span className="module-name">{mod.name}</span>
                                 <div
@@ -526,6 +547,65 @@ export default function DirectorMode() {
                     {renderAICard('AI3 审核', '👁️', ai3Config, setAi3Config)}
                 </div>
             </aside>
-        </div>
+
+            {/* Baimin Settings Modal */}
+            {
+                showBaiminSettings && (
+                    <div
+                        className="modal-backdrop"
+                        style={{
+                            position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
+                            backgroundColor: 'rgba(0,0,0,0.7)', display: 'flex',
+                            justifyContent: 'center', alignItems: 'center', zIndex: 9999
+                        }}
+                        onClick={() => setShowBaiminSettings(false)}
+                    >
+                        <div
+                            className="modal-content"
+                            style={{
+                                backgroundColor: '#2b2d31', padding: '24px', borderRadius: '12px',
+                                width: '400px', border: '1px solid #444', color: '#fff'
+                            }}
+                            onClick={e => e.stopPropagation()}
+                        >
+                            <h3 style={{ margin: '0 0 20px 0', borderBottom: '1px solid #444', paddingBottom: '10px' }}>
+                                📏 百民融合预设设定
+                            </h3>
+                            <div className="word-count-desc" style={{ marginBottom: '15px', color: '#aaa', fontSize: '14px' }}>
+                                双击此模块可随时修改字数档位。当前：{baiminWordCount}字
+                            </div>
+                            <div className="word-count-options" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                                {['3000', '3500', '4000', '5000', '6000'].map(count => (
+                                    <button
+                                        key={count}
+                                        style={{
+                                            padding: '12px',
+                                            backgroundColor: baiminWordCount === count ? '#5865F2' : '#383a40',
+                                            color: '#fff', border: 'none', borderRadius: '6px',
+                                            cursor: 'pointer', fontSize: '16px'
+                                        }}
+                                        onClick={() => setBaiminWordCount(count)}
+                                    >
+                                        {count}字
+                                    </button>
+                                ))}
+                            </div>
+                            <div className="modal-footer" style={{ marginTop: '20px', textAlign: 'right' }}>
+                                <button
+                                    onClick={() => setShowBaiminSettings(false)}
+                                    style={{
+                                        padding: '8px 20px', backgroundColor: '#4f545c',
+                                        color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer'
+                                    }}
+                                >
+                                    完成
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                )
+            }
+
+        </div >
     );
 }

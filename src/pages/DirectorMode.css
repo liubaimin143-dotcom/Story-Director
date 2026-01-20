@@ -312,3 +312,130 @@
     margin-top: 8px;
     font-style: italic;
 }
+
+/* ============================================
+   军师模式专属样式
+   ============================================ */
+
+.advisor-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.advisor-info-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-line);
+    border-radius: 8px;
+    padding: 16px;
+    border-left: 3px solid #d4a853;
+}
+
+.advisor-info-card.tip {
+    border-left-color: #6b9b7a;
+    background: rgba(107, 155, 122, 0.05);
+}
+
+.advisor-info-card h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-primary);
+    margin: 0 0 12px 0;
+}
+
+.advisor-info-card p {
+    font-size: 13px;
+    color: var(--ink-secondary);
+    line-height: 1.6;
+    margin: 0 0 12px 0;
+}
+
+.advisor-info-card p:last-child {
+    margin-bottom: 0;
+}
+
+.file-path {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--bg-element);
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+
+.file-path:last-child {
+    margin-bottom: 0;
+}
+
+.file-path .label {
+    font-size: 12px;
+    color: var(--ink-tertiary);
+    white-space: nowrap;
+}
+
+.file-path code {
+    font-size: 11px;
+    color: var(--accent-color);
+    background: rgba(166, 93, 87, 0.1);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: 'Consolas', 'Monaco', monospace;
+    word-break: break-all;
+}
+
+.work-mode-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.work-mode {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 12px;
+    background: var(--bg-element);
+    border-radius: 6px;
+    text-align: center;
+}
+
+.work-mode .mode-icon {
+    font-size: 24px;
+}
+
+.work-mode .mode-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-primary);
+}
+
+.work-mode .mode-desc {
+    font-size: 11px;
+    color: var(--ink-tertiary);
+    line-height: 1.4;
+}
+
+.advisor-rules {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.advisor-rules li {
+    font-size: 13px;
+    color: var(--ink-secondary);
+    padding: 8px 12px;
+    background: var(--bg-element);
+    border-radius: 4px;
+}
+
+@media (max-width: 768px) {
+    .work-mode-grid {
+        grid-template-columns: 1fr;
+    }
+}

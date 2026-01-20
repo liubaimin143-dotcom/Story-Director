@@ -145,6 +145,8 @@ export const MODE_PRESETS = {
     awakenKnowledge: false,
     jailbreak35: true,
     identityReplacement: true,
+    baiminFusion: true, // 百民融合预设：融合思维链+长文模式
+    mingyueStyle: true, // Baimin文风：沉浸感官型H文
   },
   // 聊天模式默认配置
   chat: {

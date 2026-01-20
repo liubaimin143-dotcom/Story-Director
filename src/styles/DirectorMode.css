@@ -61,13 +61,15 @@
 }
 
 /* 内容区 */
-.content-area {
+.director-mode .content-area {
   background-color: var(--bg-paper);
   border: 1px solid var(--border-line);
   border-radius: 6px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  height: auto !important;
+  min-height: auto !important;
 }
 
 .panel-header {

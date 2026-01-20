@@ -4,7 +4,7 @@ import './Navbar.css';
 
 /**
  * 全局导航栏组件
- * 四大模式：剧场 / 调度 / 编剧 / 导演
+ * 四大模式：剧场 / 军师 / 编剧 / 导演
  */
 export default function Navbar() {
   const [showSettings, setShowSettings] = useState(false);
@@ -50,11 +50,11 @@ export default function Navbar() {
           </NavLink>
 
           <NavLink
-            to="/coordination"
+            to="/advisor"
             className={({ isActive }) => `mode-btn ${isActive ? 'active' : ''}`}
           >
-            <span className="mode-icon">🗺️</span>
-            <span className="mode-label">调度模式</span>
+            <span className="mode-icon">🐕</span>
+            <span className="mode-label">军师模式</span>
           </NavLink>
 
           <NavLink
@@ -111,6 +111,9 @@ export default function Navbar() {
                   value={apiConfig.url}
                   onChange={e => setApiConfig({ ...apiConfig, url: e.target.value })}
                 />
+                <small className="form-hint">
+                  填写中转地址。如果已含 /v1 则原样填写，系统会智能处理。
+                </small>
               </div>
 
               <div className="form-group">

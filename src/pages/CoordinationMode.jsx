@@ -12,6 +12,7 @@ import {
     extractJSON,
     callAIStream,
     callAI2Stream,
+    fetchProjectDocs,
 } from '../services/aiService';
 import './CoordinationMode.css';
 
@@ -168,8 +169,8 @@ export default function CoordinationMode() {
                 await callAI2Stream(
                     {
                         model: ai2Config.model,
-                        outline: proposalSnapshot.outline, // 使用用户可能编辑过的大纲
-                        presetPrompts: ai2PresetPrompt ? [ai2PresetPrompt] : [] // 传入构建好的预设
+                        userInput: proposalSnapshot.outline, // 大纲作为用户输入
+                        presetPrompts: ai2PresetPrompt ? [ai2PresetPrompt] : []
                     },
                     (chunk, fullContent) => {
                         setStoryText(fullContent);
@@ -234,12 +235,20 @@ export default function CoordinationMode() {
             if (presetData?.prompts) {
                 basePrompt = buildSystemPrompt(presetData.prompts, moduleStates);
             }
-            // 添加角色设定和 JSON 要求
+            // 动态加载项目文档
+            const projectContext = await fetchProjectDocs();
+
             const rolePrompt = `你是用户的军师AI助手 (主脑 AI1)。
-用户正在创作一个互动小说游戏。你需要：
-1. 理解用户的剧情想法和策略
-2. 决定角色的状态变化（如压力值、信号灯、衣着等）。
-3. 编写给 AI2 (文豪) 的大纲 (outline)。
+用户正在创作一个互动小说游戏。你的职责是：
+1. 听从用户指令，将用户的模糊意图转化为具体的操作参数。
+2. 严禁自我发挥！严禁添加用户未指定的任何额外剧情、策略、障碍或设定。
+3. 如果用户指令有歧义，请先询问，不要猜测。
+4. 编写给 AI2 (文豪) 的大纲 (outline) 时，只描述核心事实、物理场景和客观行为，不要包含文学描写或不可控的细节。
+5. 你的策略建议必须纯粹基于逻辑和用户意图，不要为了"增加戏剧性"而人为制造冲突。
+
+## 核心项目资料库 (Reference)
+以下是项目的核心规则与设定，你必须根据这些资料来思考策略：
+${projectContext}
 
 请用中文回复。`;
 
@@ -469,7 +478,7 @@ export default function CoordinationMode() {
                                                     <span className="change-details">
                                                         {Object.entries(change.changes || {}).map(([k, v]) => (
                                                             <span key={k} className="change-tag">
-                                                                {k}➜{v}
+                                                                {k}➜{typeof v === 'object' && v !== null ? JSON.stringify(v) : v}
                                                             </span>
                                                         ))}
                                                     </span>
@@ -504,6 +513,22 @@ export default function CoordinationMode() {
                         </div>
                     </div>
                 )}
+
+                {/* 快捷指令区 */}
+                <div className="quick-actions">
+                    <button
+                        className="action-tag"
+                        onClick={() => setInputValue("【系统指令】请执行《开局初始化》流程。根据《角色设计.md》和《全局设计方案.md》，为所有5名角色生成初始状态卡（Status Card）。请输出完整的 JSON 数据，包含每人的野性等级、四维驯化度初始值、以及对玩家的初始态度。")}
+                    >
+                        🚀 一键初始化
+                    </button>
+                    <button
+                        className="action-tag"
+                        onClick={() => setInputValue("今晚把她们叫来，撤掉梯子，我要在二楼看监控。")}
+                    >
+                        🪜 二楼撤梯局
+                    </button>
+                </div>
 
                 {/* 输入区域 */}
                 <div className="input-area">

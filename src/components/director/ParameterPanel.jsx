@@ -179,6 +179,7 @@ export default function ParameterPanel({
                         <span className="model-group-title">Claude</span>
                         <button className="model-btn active">claude-opus-4-5-thinking</button>
                         <button className="model-btn">claude-sonnet-4-5-thinking</button>
+                        <button className="model-btn">claude-opus-4-5-20251101</button>
                     </div>
                     <div className="model-group">
                         <span className="model-group-title">Gemini</span>

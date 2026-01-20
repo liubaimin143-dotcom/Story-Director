@@ -1,10 +1,10 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { MainLayout } from './components/Layout';
-import { TheaterMode, CoordinationMode, ScreenwriterMode, DirectorMode } from './pages';
+import { TheaterMode, ScreenwriterMode, DirectorMode, AdvisorMode } from './pages';
 
 /**
  * My Story 应用主入口
- * 四大模式：剧场 / 调度 / 编剧 / 导演
+ * 四大模式：剧场 / 军师 / 编剧 / 导演
  */
 function App() {
   return (
@@ -16,7 +16,7 @@ function App() {
 
           {/* 四大模式路由 */}
           <Route path="theater" element={<TheaterMode />} />
-          <Route path="coordination" element={<CoordinationMode />} />
+          <Route path="advisor" element={<AdvisorMode />} />
           <Route path="screenwriter" element={<ScreenwriterMode />} />
           <Route path="director" element={<DirectorMode />} />
         </Route>

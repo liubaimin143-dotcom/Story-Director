@@ -1,0 +1,326 @@
+/* Markdown编辑器组件样式 */
+
+.markdown-editor {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--bg-paper);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* 工具栏 */
+.editor-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background: var(--bg-element);
+    border-bottom: 1px solid var(--border-line);
+    flex-shrink: 0;
+}
+
+.toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.editor-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-primary);
+}
+
+.editor-stats {
+    font-size: 12px;
+    color: var(--ink-tertiary);
+}
+
+.toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* 视图切换按钮组 */
+.view-toggle {
+    display: flex;
+    background: var(--bg-paper);
+    border-radius: 6px;
+    padding: 2px;
+    gap: 2px;
+}
+
+.toggle-btn {
+    padding: 6px 10px;
+    border: none;
+    background: transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--ink-tertiary);
+    transition: all 0.15s ease;
+}
+
+.toggle-btn:hover {
+    background: var(--bg-element);
+    color: var(--ink-primary);
+}
+
+.toggle-btn.active {
+    background: var(--accent-color);
+    color: white;
+}
+
+/* 保存按钮 */
+.save-btn {
+    padding: 6px 14px;
+    border: 1px solid var(--border-line);
+    background: var(--bg-paper);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--ink-primary);
+    transition: all 0.15s ease;
+}
+
+.save-btn:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+}
+
+.save-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.last-saved {
+    font-size: 11px;
+    color: var(--ink-tertiary);
+}
+
+/* 编辑内容区 */
+.editor-content {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.editor-content.view-edit .edit-panel {
+    flex: 1;
+}
+
+.editor-content.view-preview .preview-panel {
+    flex: 1;
+}
+
+.editor-content.view-split .edit-panel,
+.editor-content.view-split .preview-panel {
+    flex: 1;
+}
+
+/* 面板通用样式 */
+.edit-panel,
+.preview-panel {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.edit-panel {
+    border-right: 1px solid var(--border-line);
+}
+
+.panel-header {
+    padding: 8px 16px;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-line);
+    font-size: 12px;
+    color: var(--ink-tertiary);
+    flex-shrink: 0;
+}
+
+/* 编辑区textarea */
+.edit-textarea {
+    flex: 1;
+    padding: 16px;
+    border: none;
+    background: var(--bg-paper);
+    font-family: 'JetBrains Mono', 'Consolas', 'Monaco', monospace;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--ink-primary);
+    resize: none;
+    outline: none;
+    overflow-y: auto;
+}
+
+.edit-textarea::placeholder {
+    color: var(--ink-tertiary);
+}
+
+/* 预览区 */
+.preview-content {
+    flex: 1;
+    padding: 16px 24px;
+    overflow-y: auto;
+    background: var(--bg-paper);
+}
+
+/* Markdown渲染样式 */
+.markdown-body {
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--ink-primary);
+}
+
+.markdown-body h1 {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 24px 0 16px 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--accent-color);
+    color: var(--ink-primary);
+}
+
+.markdown-body h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 20px 0 12px 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border-line);
+    color: var(--ink-primary);
+}
+
+.markdown-body h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 16px 0 10px 0;
+    color: var(--ink-primary);
+}
+
+.markdown-body h4 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 14px 0 8px 0;
+    color: var(--ink-secondary);
+}
+
+.markdown-body p {
+    margin: 0 0 12px 0;
+}
+
+.markdown-body strong {
+    font-weight: 600;
+    color: var(--ink-primary);
+}
+
+.markdown-body em {
+    font-style: italic;
+}
+
+.markdown-body blockquote {
+    margin: 12px 0;
+    padding: 12px 16px;
+    background: rgba(166, 93, 87, 0.08);
+    border-left: 4px solid var(--accent-color);
+    border-radius: 0 4px 4px 0;
+    color: var(--ink-secondary);
+}
+
+.markdown-body hr {
+    height: 1px;
+    border: none;
+    background: var(--border-line);
+    margin: 20px 0;
+}
+
+.markdown-body ul {
+    margin: 12px 0;
+    padding-left: 24px;
+}
+
+.markdown-body li {
+    margin: 6px 0;
+}
+
+.markdown-body .code-block {
+    margin: 12px 0;
+    padding: 14px 16px;
+    background: #1e1e1e;
+    border-radius: 6px;
+    overflow-x: auto;
+}
+
+.markdown-body .code-block code {
+    font-family: 'JetBrains Mono', 'Consolas', monospace;
+    font-size: 13px;
+    color: #d4d4d4;
+}
+
+.markdown-body .inline-code {
+    padding: 2px 6px;
+    background: var(--bg-element);
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', 'Consolas', monospace;
+    font-size: 13px;
+    color: var(--accent-color);
+}
+
+.markdown-body a {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+.markdown-body a:hover {
+    text-decoration: underline;
+}
+
+/* 表格样式 */
+.markdown-body .md-table {
+    width: 100%;
+    margin: 12px 0;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.markdown-body .md-table td {
+    padding: 8px 12px;
+    border: 1px solid var(--border-line);
+}
+
+.markdown-body .md-table tr:first-child td {
+    background: var(--bg-element);
+    font-weight: 600;
+}
+
+.markdown-body .md-table tr:hover {
+    background: var(--bg-surface);
+}
+
+/* 滚动条 */
+.edit-textarea::-webkit-scrollbar,
+.preview-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.edit-textarea::-webkit-scrollbar-track,
+.preview-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.edit-textarea::-webkit-scrollbar-thumb,
+.preview-content::-webkit-scrollbar-thumb {
+    background: var(--border-line);
+    border-radius: 3px;
+}
+
+.edit-textarea::-webkit-scrollbar-thumb:hover,
+.preview-content::-webkit-scrollbar-thumb:hover {
+    background: var(--ink-tertiary);
+}
