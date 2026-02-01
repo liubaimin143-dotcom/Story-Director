@@ -29,7 +29,8 @@ const MODELS = [
     { id: 'claude-opus-4-5-thinking', name: 'Claude Opus 4.5 Thinking' },
     { id: 'claude-sonnet-4-5-thinking', name: 'Claude Sonnet 4.5 Thinking' },
     { id: 'gemini-3-pro-high', name: 'Gemini 3 Pro High' },
-    { id: 'claude-opus-4-5-20251101', name: 'Claude Opus 4.5 20251101' },
+    { id: 'gemini-3-flash', name: 'Gemini 3 Flash' },
+
 ];
 
 // 预设选项 - 对应左边配置的三种模式
@@ -42,7 +43,6 @@ const PRESET_OPTIONS = [
 // 模块配置说明 (与 PRESET 对象的 key 对应)
 // 注意：已移除以下用不上的模块：writingStyle, cot, wordCount, roleRestriction, preventAccidents
 const MODULE_CONFIG = [
-    { id: 'systemPrompt', name: '系统提示词', desc: '核心人格设定' },
     { id: 'thirdPerson', name: '第三人称', desc: '视角控制' },
     { id: 'forbiddenWords', name: '禁词表', desc: '避免陈词滥调' },
     { id: 'femaleVocab', name: '女性词汇', desc: '女性身体描写' },
@@ -143,7 +143,7 @@ export default function DirectorMode() {
     // AI 配置
     const [ai1Config, setAi1Config] = useState(savedConfig?.ai1Config || { model: 'claude-opus-4-5-thinking', preset: 'novel' });
     const [ai2Config, setAi2Config] = useState(savedConfig?.ai2Config || { model: 'claude-opus-4-5-thinking', preset: 'novel' });
-    const [ai3Config, setAi3Config] = useState(savedConfig?.ai3Config || { model: 'gemini-3-pro-high', preset: 'novel' });
+    const [ai3Config, setAi3Config] = useState(savedConfig?.ai3Config || { model: 'gemini-3-flash', preset: 'novel' });
 
     // Baimin Preset Settings
     const [baiminWordCount, setBaiminWordCount] = useState(savedConfig?.baiminWordCount || '6000');

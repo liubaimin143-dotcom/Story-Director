@@ -135,6 +135,15 @@
     color: var(--ink-primary);
 }
 
+.editor-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    min-height: 0;
+}
+
 /* Markdown编辑器区域 */
 .doc-editor {
     flex: 1;

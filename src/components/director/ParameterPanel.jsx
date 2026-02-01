@@ -172,22 +172,7 @@ export default function ParameterPanel({
             </div>
 
             {/* 模型选择 */}
-            <div className="model-section">
-                <h5>🤖 模型选择</h5>
-                <div className="model-list">
-                    <div className="model-group">
-                        <span className="model-group-title">Claude</span>
-                        <button className="model-btn active">claude-opus-4-5-thinking</button>
-                        <button className="model-btn">claude-sonnet-4-5-thinking</button>
-                        <button className="model-btn">claude-opus-4-5-20251101</button>
-                    </div>
-                    <div className="model-group">
-                        <span className="model-group-title">Gemini</span>
-                        <button className="model-btn">gemini-2.5-pro</button>
-                        <button className="model-btn">gemini-2.5-flash</button>
-                    </div>
-                </div>
-            </div>
+
 
             <style>{`
                 .parameter-panel {

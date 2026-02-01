@@ -360,10 +360,13 @@
     flex: 1;
     overflow-y: auto;
     overflow-x: hidden;
-    padding: 40px 50px;
-    /* Reduced side padding (100 -> 50) */
+    padding: 40px 100px 40px 50px;
+    /* Adjusted padding: Right is 100px to balance, Left is 50px */
     background: var(--bg-paper, #fdfbf7);
-    height: 0;
+    box-sizing: border-box;
+    /* 确保 padding 不会撑大盒子 */
+    max-width: 100%;
+    /* 绝对不许超过大舞台的宽度 */
     min-height: 0;
     display: flex;
     flex-direction: column;
@@ -428,6 +431,8 @@
 
 .story-message.assistant {
     max-width: 820px;
+    max-width: 100%;
+    /* 防止溢出 */
     /* AI回复保持阅读最佳宽度 */
     align-self: center;
     /* 居中显示 */
@@ -435,6 +440,8 @@
 
 .story-message.user {
     max-width: 820px;
+    max-width: 100%;
+    /* 防止溢出 */
     /* 与AI回复宽度一致 */
     align-self: center;
     /* 左对齐，与AI回复保持一致 */
@@ -462,6 +469,16 @@
     /* 加宽以容纳粗体数字 */
     align-items: center;
     /* 居中对齐 */
+}
+
+/* 消息内容容器 - 关键修复：确保文字换行 */
+.message-content {
+    flex: 1;
+    /* 占据剩余空间 */
+    min-width: 0;
+    /* 允许压缩，强制内部文本换行 */
+    width: 100%;
+    /* 确保在非flex环境下也能占满 */
 }
 
 /* 按钮通用基础 */
@@ -1015,6 +1032,12 @@
     min-width: 340px;
     border-right: none;
     border-left: 1px solid var(--border-line, #d6d0c6);
+}
+
+/* 强制覆盖：右侧边栏折叠时的宽度 */
+.story-sidebar.right-sidebar.collapsed {
+    width: 48px;
+    min-width: 48px;
 }
 
 .summary-container {

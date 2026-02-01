@@ -210,7 +210,9 @@ export default function MarkdownEditor({
     placeholder = '在这里输入Markdown内容...',
     readOnly = false,
     storageKey = null,
-    onSave = null
+    onSave = null,
+    extraToolbarItems = null, // 外部传入的额外工具栏按钮
+    forcePreviewContent = null // 强制显示的预览内容（用于显示翻译结果等）
 }) {
     const [content, setContent] = useState(value || '');
     const [viewMode, setViewMode] = useState('split'); // 'edit' | 'preview' | 'split'
@@ -283,7 +285,8 @@ export default function MarkdownEditor({
     }, [handleSave]);
 
     // 渲染后的HTML
-    const renderedHtml = useMemo(() => parseMarkdown(content), [content]);
+    // 如果有强制预览内容（如翻译），优先显示那个
+    const renderedHtml = useMemo(() => parseMarkdown(forcePreviewContent !== null ? forcePreviewContent : content), [content, forcePreviewContent]);
 
     // 统计信息
     const stats = useMemo(() => getStats(content), [content]);
@@ -299,6 +302,9 @@ export default function MarkdownEditor({
                     </span>
                 </div>
                 <div className="toolbar-right">
+                    {/* 额外的自定义按钮 */}
+                    {extraToolbarItems}
+
                     {/* 视图切换 */}
                     <div className="view-toggle">
                         <button

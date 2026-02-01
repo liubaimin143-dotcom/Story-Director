@@ -2,7 +2,9 @@
 import { useState, useEffect, useCallback } from 'react';
 import './ScreenwriterMode.css';
 import MarkdownEditor from '../components/MarkdownEditor';
-import { DEFAULT_SUMMARY_RULES } from '../utils/theaterUtils';
+import { DEFAULT_SUMMARY_RULES, DEFAULT_SYSTEM_PROMPT } from '../utils/theaterUtils';
+import { callAI, callAIStream } from '../services/aiService';
+import { getDirectorConfig } from './DirectorMode';
 
 /**
  * 编剧模式（设定工坊）
@@ -22,6 +24,7 @@ const STORAGE_KEYS = {
     character: 'screenwriter-character',
     costume: 'screenwriter-costume',
     summary: 'screenwriter-summary',
+    system_prompt: 'screenwriter-system-prompt',
 };
 
 // 默认内容（首次使用时的提示）
@@ -81,6 +84,7 @@ const DEFAULT_CONTENT = {
 *粘贴你的服装设定...*
 `,
     summary: DEFAULT_SUMMARY_RULES,
+    system_prompt: DEFAULT_SYSTEM_PROMPT,
 };
 
 export default function ScreenwriterMode() {
@@ -94,7 +98,27 @@ export default function ScreenwriterMode() {
         character: '',
         costume: '',
         summary: '',
+        system_prompt: '',
     });
+
+    // 翻译相关状态
+    const [translatedContents, setTranslatedContents] = useState(() => {
+        // 从 localStorage 加载所有已保存的翻译
+        try {
+            const saved = localStorage.getItem('screenwriter-translation-cache');
+            return saved ? JSON.parse(saved) : {};
+        } catch (e) {
+            console.warn('Failed to load translations:', e);
+            return {};
+        }
+    });
+    const [isTranslating, setIsTranslating] = useState(false);
+    const [translatingDoc, setTranslatingDoc] = useState(null);
+
+    // 监听翻译内容变化，自动保存到 localStorage
+    useEffect(() => {
+        localStorage.setItem('screenwriter-translation-cache', JSON.stringify(translatedContents));
+    }, [translatedContents]);
 
     // 是否已初始化
     const [initialized, setInitialized] = useState(false);
@@ -111,6 +135,7 @@ export default function ScreenwriterMode() {
         { id: 'worldbook', name: '世界书', icon: '📖', desc: '触发式上下文条目' },
         { id: 'character', name: '角色设定', icon: '👤', desc: '角色详细设计' },
         { id: 'costume', name: '服装设定', icon: '👗', desc: '外观驯化系统' },
+        { id: 'system_prompt', name: '核心指令', icon: '⚡', desc: 'System Prompt 开场白' },
         { id: 'summary', name: '结算规划', icon: '📋', desc: 'AI输出格式规范' },
     ];
 
@@ -178,6 +203,31 @@ export default function ScreenwriterMode() {
             }
         }
 
+        // 如果是核心指令，同步修改 theaterUtils.js 源码
+        if (docType === 'system_prompt') {
+            try {
+                // 开发环境下的特殊 API，利用 Vite 中间件直接修源码
+                const response = await fetch('/api/fs/update-block', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        filePath: 'src/utils/theaterUtils.js',
+                        key: 'DEFAULT_SYSTEM_PROMPT',
+                        content: content
+                    })
+                });
+
+                if (!response.ok) {
+                    const errData = await response.json();
+                    console.error('源码同步响应错误:', errData);
+                    throw new Error('同步源码失败');
+                }
+                console.log('✅ [Dev] 核心指令源码已同步更新到 theaterUtils.js');
+            } catch (err) {
+                console.warn('⚠️ 源码同步失败 (仅在开发环境有效):', err);
+            }
+        }
+
         return Promise.resolve();
     }, []);
 
@@ -197,6 +247,16 @@ export default function ScreenwriterMode() {
                     console.warn('⚠️ 动态加载失败，使用静态缓存:', err);
                     defaultContent = DEFAULT_CONTENT[docType];
                 }
+            } else if (docType === 'system_prompt') {
+                try {
+                    // 添加时间戳绕过缓存
+                    const module = await import(`../utils/theaterUtils.js?t=${Date.now()}`);
+                    defaultContent = module.DEFAULT_SYSTEM_PROMPT;
+                    console.log('✅ 已动态加载最新的 DEFAULT_SYSTEM_PROMPT');
+                } catch (err) {
+                    console.warn('⚠️ 动态加载失败，使用静态缓存:', err);
+                    defaultContent = DEFAULT_CONTENT[docType];
+                }
             } else {
                 defaultContent = DEFAULT_CONTENT[docType];
             }
@@ -212,6 +272,70 @@ export default function ScreenwriterMode() {
             }]);
         }
     }, [navItems]);
+
+    // 辅助状态：控制是否显示译文
+    const [showTranslation, setShowTranslation] = useState({});
+
+    const handleTranslateClick = useCallback(async (docType, content) => {
+        const hasCache = !!translatedContents[docType];
+        const isShowing = showTranslation[docType];
+
+        // Case 1: 正在翻译中 -> 忽略
+        if (isTranslating) return;
+
+        // Case 2: 已有译文，且正在显示 -> 隐藏译文 (切换回原文预览)
+        if (hasCache && isShowing) {
+            setShowTranslation(prev => ({ ...prev, [docType]: false }));
+            return;
+        }
+
+        // Case 3: 已有译文，但没显示 -> 显示译文
+        if (hasCache && !isShowing) {
+            setShowTranslation(prev => ({ ...prev, [docType]: true }));
+            return;
+        }
+
+        // Case 4: 没有译文 -> 开始翻译
+        setIsTranslating(true);
+        setTranslatingDoc(docType);
+        // 默认开启显示
+        setShowTranslation(prev => ({ ...prev, [docType]: true }));
+
+        try {
+            const directorConfig = getDirectorConfig();
+            const ai3Config = directorConfig?.ai3Config || { model: 'gemini-3-flash' };
+            console.log('Using AI3 for translation (Stream):', ai3Config);
+
+            const prompt = `You are a professional translator. Translate the following text into fluent Chinese. Keep the Markdown format strictly unchanged. Output the translated text directly without any explanation.\n\n${content}`;
+
+            let fullText = '';
+            await callAIStream({
+                model: ai3Config.model,
+                systemPrompt: 'You are a translator.',
+                userMessage: prompt
+            }, (chunk) => {
+                fullText += chunk;
+                // 实时更新状态
+                setTranslatedContents(prev => ({
+                    ...prev,
+                    [docType]: fullText
+                }));
+            });
+
+            console.log('✅ Stream Translation complete');
+        } catch (err) {
+            console.error('Translation failed:', err);
+            alert(`翻译失败: ${err.message}`);
+            // 失败了就关掉显示
+            setShowTranslation(prev => ({ ...prev, [docType]: false }));
+        } finally {
+            setIsTranslating(false);
+            setTranslatingDoc(null);
+        }
+    }, [translatedContents, showTranslation, isTranslating]);
+
+    // [已废弃旧函数]
+    const handleTranslate = null;
 
     // 导出内容
     const handleExport = useCallback(() => {
@@ -263,6 +387,51 @@ export default function ScreenwriterMode() {
         );
     }
 
+    // 渲染编辑器
+    const renderEditor = () => {
+        const isCurrentTranslating = translatingDoc === activeDoc;
+        const hasCache = !!translatedContents[activeDoc];
+        const isShowing = showTranslation[activeDoc];
+
+        // 自定义翻译按钮
+        const translateBtn = (
+            <button
+                className={`tool-btn translate-btn ${isShowing ? 'active' : ''}`}
+                onClick={() => handleTranslateClick(activeDoc, contents[activeDoc])}
+                disabled={isCurrentTranslating}
+                title={isShowing ? "切换回原文" : (hasCache ? "查看译文" : "AI翻译")}
+                style={{
+                    marginRight: '8px',
+                    border: '1px solid #ddd',
+                    padding: '2px 8px',
+                    borderRadius: '4px',
+                    background: isShowing ? '#e6f7ff' : (hasCache ? '#f0f0f0' : 'transparent'),
+                    cursor: isCurrentTranslating ? 'wait' : 'pointer',
+                    color: isShowing ? '#1890ff' : 'inherit'
+                }}
+            >
+                {isCurrentTranslating ? '⏳ 翻译中...' : (isShowing ? '🇨🇳 译文模式' : (hasCache ? '👁️ 查看译文' : '🔤 AI翻译'))}
+            </button>
+        );
+
+        return (
+            <div className="editor-container">
+                <MarkdownEditor
+                    key={activeDoc} // 切换文档时重置编辑器状态
+                    value={contents[activeDoc]}
+                    onChange={(content) => handleContentChange(activeDoc, content)}
+                    title={`${navItems.find(n => n.id === activeDoc)?.icon} ${navItems.find(n => n.id === activeDoc)?.name}`}
+                    storageKey={STORAGE_KEYS[activeDoc]}
+                    onSave={(content) => handleSave(activeDoc, content)}
+                    placeholder={`在这里编辑${navItems.find(n => n.id === activeDoc)?.name}...\n\n支持Markdown格式`}
+                    extraToolbarItems={translateBtn}
+                    // 仅当开启显示时，才传入 forcePreviewContent
+                    forcePreviewContent={isShowing ? (translatedContents[activeDoc] || '正在准备翻译...') : null}
+                />
+            </div>
+        );
+    };
+
     return (
         <div className="screenwriter-mode">
             {/* 左侧二级导航 */}
@@ -303,15 +472,7 @@ export default function ScreenwriterMode() {
 
             {/* 中央：Markdown编辑器 */}
             <main className="doc-area">
-                <MarkdownEditor
-                    key={activeDoc}
-                    title={`${navItems.find(n => n.id === activeDoc)?.icon} ${navItems.find(n => n.id === activeDoc)?.name}`}
-                    value={contents[activeDoc]}
-                    onChange={(content) => handleContentChange(activeDoc, content)}
-                    onSave={(content) => handleSave(activeDoc, content)}
-                    storageKey={STORAGE_KEYS[activeDoc]}
-                    placeholder={`在这里编辑${navItems.find(n => n.id === activeDoc)?.name}...\n\n支持Markdown格式`}
-                />
+                {renderEditor()}
             </main>
 
             {/* 右侧：AI3设定助手 */}

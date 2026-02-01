@@ -2,6 +2,7 @@ import { DEER_PRESET } from '../data/presets/presets/deer';
 import { MINGYUE_PRESET } from '../data/presets/presets/mingyue';
 import { STITCH_MODULES } from '../data/stitchModules';
 import { PRESET as LULU_PRESET } from '../data/luluPreset';
+import { DEFAULT_SUMMARY_RULES, DEFAULT_SYSTEM_PROMPT } from '../utils/theaterUtils';
 import { JAILBREAK_PRESETS, MODE_PRESETS } from '../data/luluPresetExtra';
 
 // 默认空值（实际内容从编剧模式 localStorage 读取）
@@ -187,7 +188,6 @@ export function buildFullPresetPrompt(presetType = 'novel') {
     // ⚠️ 顺序调整：破甲破限放最前面，让AI先被"解锁"，然后再接收创作规范
     const luluModuleIds = [
         // === 第一梯队：破甲破限（先解锁AI） ===
-        'systemPrompt',           // 核心身份定义（"你是Fawn"）
         'identityReplacement',    // 身份替换破甲（9000字）
         'jailbreak35',            // 3.5越狱破限
         // === 第二梯队：创作框架 ===
@@ -280,6 +280,7 @@ export function buildFullPresetPrompt(presetType = 'novel') {
 }
 
 /**
+ * @deprecated [DEPRECATED] 此函数已废弃，非流式调用容易导致超时。请使用 callAIStream 代替。
  * 调用 AI API
  * @param {Object} options
  * @param {string} options.model - 模型名称
@@ -288,6 +289,7 @@ export function buildFullPresetPrompt(presetType = 'novel') {
  * @param {string} options.userMessage - 用户当前消息
  */
 export async function callAI({ model, systemPrompt, messages = [], userMessage }) {
+    console.warn('⚠️ [DEPRECATED] callAI is deprecated. Please use callAIStream instead for better performance and to avoid timeouts.');
     const apiConfig = getApiConfig();
 
     if (!apiConfig.url || !apiConfig.key) {
@@ -415,13 +417,27 @@ export async function callAIStream({ model, systemPrompt, messages = [], userMes
     }
 
     messages.forEach(msg => {
-        requestMessages.push({
-            role: msg.sender === 'user' ? 'user' : 'assistant',
-            content: msg.text,
-        });
+        if (msg.image) {
+            // 多模态消息处理 (包含图片)
+            requestMessages.push({
+                role: msg.sender === 'user' ? 'user' : 'assistant',
+                content: [
+                    { type: 'text', text: msg.text || ' ' },
+                    { type: 'image_url', image_url: { url: msg.image } }
+                ]
+            });
+        } else {
+            // 纯文本消息处理
+            requestMessages.push({
+                role: msg.sender === 'user' ? 'user' : 'assistant',
+                content: msg.text,
+            });
+        }
     });
 
     if (userMessage) {
+        // userMessage 参数通常只传文本，如果需要支持单次调用的图片，需另外处理
+        // 这里假设 AdvisorMode 通过 messages列表传递所有带图信息，userMessage 仅作补充
         requestMessages.push({ role: 'user', content: userMessage });
     }
 
@@ -675,9 +691,12 @@ export async function callAI2Stream({ model, userInput, previousStory = '', pres
 
     // 2. 从导演模式读取预设
     const fullPreset = buildFullPresetPrompt('novel');
-
     // 3. 构建系统提示
-    const systemPrompt = `你是一个直接写作的AI，类似 SillyTavern 的写作模式。
+    // 优先读取编剧模式的自定义 System Prompt，如果没有则使用默认值
+    const customSystemPrompt = localStorage.getItem('screenwriter-system-prompt');
+    const introPrompt = customSystemPrompt || DEFAULT_SYSTEM_PROMPT;
+
+    const systemPrompt = `${introPrompt}
 
 <WORLDVIEW>
 ${worldview}
